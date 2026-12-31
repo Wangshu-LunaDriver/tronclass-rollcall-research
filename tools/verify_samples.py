@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify the published historical QR samples against their manifest.
 
-Reads samples/manifest.json and the seven PNGs only; no network access.
+Reads samples/manifest.json and the published PNGs only; no network access.
 Dependencies: Pillow, zxing-cpp.
 """
 from __future__ import annotations
@@ -43,8 +43,8 @@ def main() -> int:
     if (encoding["version"], encoding["error_correction"]) != (4, "M"):
         raise SystemExit("unexpected re-encode parameters")
     entries = manifest["samples"]
-    if len(entries) != 7:
-        raise SystemExit(f"expected 7 samples, got {len(entries)}")
+    if len(entries) != 12:
+        raise SystemExit(f"expected 12 samples, got {len(entries)}")
 
     timestamps = []
     for entry in entries:
